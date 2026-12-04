@@ -45,10 +45,10 @@ import type {
 import { FormularioPerfil } from "@/modulos/perfis/componentes/formulario-perfil";
 import { GerenciadorServicos } from "@/modulos/servicos/componentes/gerenciador-servicos";
 import type { ServicoDTO } from "@/modulos/servicos/contratos";
-import { CenaHeroViva } from "@/componentes/landing/cena-hero-viva";
 import { DemonstracaoJornada } from "@/componentes/landing/demonstracao-jornada";
 import { FaqHome } from "@/componentes/landing/faq-home";
 import { MovimentoHome } from "@/componentes/landing/movimento-home";
+import { PreviaAgendamento } from "@/componentes/landing/previa-agendamento";
 import { PreviaPainelMobile } from "@/componentes/landing/previa-painel-mobile";
 import { Marca } from "@/componentes/marca";
 import { NavegacaoPainel } from "@/componentes/painel/navegacao-painel";
@@ -333,12 +333,12 @@ describe("estados iniciais dos módulos visuais", () => {
     expect(html).toContain("Encerrar tentativa");
   });
 
-  it("renderiza o palco de motion da home e a jornada interativa sem quebrar SSR", () => {
+  it("renderiza a prévia de agendamento e a jornada interativa no servidor", () => {
     const html = renderToStaticMarkup(
       createElement(
         MovimentoHome,
         null,
-        createElement(CenaHeroViva, null, createElement("div", null, "Cena")),
+        createElement(PreviaAgendamento),
         createElement(DemonstracaoJornada, {
           etapas: [
             {
@@ -360,6 +360,8 @@ describe("estados iniciais dos módulos visuais", () => {
 
     expect(html).toContain("data-home-motion");
     expect(html).toContain("data-home-barra-progresso");
+    expect(html).toContain("Horários disponíveis");
+    expect(html.match(/name="horario-previa"/g)).toHaveLength(3);
     expect(html).toContain("Catálogo público de serviços");
     expect(html).toContain("01 · Serviços");
     expect(html).toContain("Do primeiro interesse ao horário confirmado.");
