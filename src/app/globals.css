@@ -321,21 +321,6 @@
     );
 }
 
-/* Vinheta de profundidade sobre a cena fotográfica */
-.home-cena-atmosfera {
-  background:
-    linear-gradient(
-      to top,
-      color-mix(in oklab, var(--background) 55%, transparent) 0%,
-      transparent 42%
-    ),
-    radial-gradient(
-      24rem circle at var(--spot-x, 50%) var(--spot-y, 50%),
-      color-mix(in oklab, var(--primary) 12%, transparent),
-      transparent 70%
-    );
-}
-
 /* Linha de progresso do cartão flutuante no hero */
 .home-barra-ciclo {
   position: absolute;
@@ -376,10 +361,6 @@
 
   [data-home-motion] .home-produto-inicial {
     animation: home-entrada 860ms var(--home-ease-out) both;
-  }
-
-  [data-home-motion] .home-cena img {
-    animation: home-cena-entrada 1350ms var(--home-ease-out) both;
   }
 
   [data-home-motion] .home-flutuante-topo {
@@ -540,16 +521,6 @@
 
   /* Física espacial de ponteiro para Computador (Mouse / Trackpad) */
   @media (hover: hover) and (pointer: fine) {
-    [data-home-motion] .home-palco-hero .home-cena-camada-foto {
-      transform: translate3d(
-          calc(var(--palco-x, 0) * -7px),
-          calc(var(--palco-y, 0) * -7px),
-          0
-        )
-        scale(1.022);
-      transition: transform 320ms var(--home-ease-out);
-    }
-
     [data-home-motion] .home-palco-hero .home-flutuante-topo {
       transform: translate3d(
         calc(var(--palco-x, 0) * 6px),
@@ -654,19 +625,10 @@
   }
 }
 
-/* A entrada do hero não esconde título ou imagem durante o carregamento. */
+/* A entrada do hero mantém o conteúdo visível durante o carregamento. */
 @keyframes home-entrada {
   from {
     transform: translate3d(0, 0.875rem, 0);
-  }
-  to {
-    transform: none;
-  }
-}
-
-@keyframes home-cena-entrada {
-  from {
-    transform: scale(1.03);
   }
   to {
     transform: none;

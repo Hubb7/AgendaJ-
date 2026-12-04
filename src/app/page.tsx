@@ -18,12 +18,11 @@ import {
   TITULO_HOME,
   URL_BASE_PUBLICA,
 } from "@/compartilhado/seo";
-import { CenaHeroViva } from "@/componentes/landing/cena-hero-viva";
 import { DemonstracaoJornada } from "@/componentes/landing/demonstracao-jornada";
 import { FaqHome } from "@/componentes/landing/faq-home";
-import { ImagemCenaOficios } from "@/componentes/landing/imagem-cena-oficios";
 import { MolduraProduto } from "@/componentes/landing/moldura-produto";
 import { MovimentoHome } from "@/componentes/landing/movimento-home";
+import { PreviaAgendamento } from "@/componentes/landing/previa-agendamento";
 import { PreviaPainelAmpliada } from "@/componentes/landing/previa-painel-ampliada";
 import { PreviaPainelMobile } from "@/componentes/landing/previa-painel-mobile";
 import { CabecalhoPublico } from "@/componentes/publico/cabecalho-publico";
@@ -177,19 +176,9 @@ export default async function PaginaInicial() {
                 atendimento
               </p>
             </div>
-            <figure className="home-produto-inicial flex min-w-0 flex-col justify-center border-t p-4 sm:p-6 lg:col-span-6 lg:border-l lg:border-t-0 lg:py-8 lg:pl-6 lg:pr-8">
-              <div className="overflow-hidden rounded-xl border bg-muted">
-                <CenaHeroViva>
-                  <ImagemCenaOficios />
-                </CenaHeroViva>
-              </div>
-              <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-xs text-muted-foreground">
-                <span className="font-medium text-foreground">
-                  Uma agenda por profissional, do corte ao cuidado com os
-                  cabelos.
-                </span>
-              </figcaption>
-            </figure>
+            <div className="home-produto-inicial flex min-w-0 items-center justify-center px-4 pb-8 sm:px-6 sm:pb-10 lg:col-span-6 lg:py-8 lg:pr-8">
+              <PreviaAgendamento />
+            </div>
           </div>
           <div className="relative border-t bg-background">
             <ul className="home-sequencia mx-auto flex max-w-7xl flex-col gap-y-3 px-4 py-5 text-sm sm:px-6 md:flex-row md:flex-wrap md:justify-center md:gap-x-8 lg:px-8">
@@ -336,25 +325,6 @@ export default async function PaginaInicial() {
               primeiro salvamento do seu perfil. Sem cartão para começar, sem
               comissão por atendimento e com equipe incluída no mesmo valor.
             </p>
-            <div className="mt-6 flex flex-wrap gap-2">
-              {[
-                "14 dias grátis",
-                "Sem cartão",
-                "0% de comissão",
-                "Equipe incluída",
-              ].map((selo) => (
-                <span
-                  key={selo}
-                  className="inline-flex items-center gap-1.5 rounded-full border bg-card px-3 py-1 text-xs font-medium text-foreground"
-                >
-                  <CheckIcon
-                    className="size-3.5 text-primary"
-                    aria-hidden="true"
-                  />
-                  {selo}
-                </span>
-              ))}
-            </div>
             <div className="mt-7 flex gap-3 border-t pt-6">
               <ShieldCheckIcon
                 className="mt-0.5 size-5 shrink-0 text-primary"

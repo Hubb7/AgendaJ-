@@ -2,6 +2,8 @@
 
 Aplicação de agendamentos para profissionais autônomos, com perfil público, serviços, agenda, clientes, assinaturas e integração WhatsApp. Monólito em Next.js, React e TypeScript, com PostgreSQL/Prisma, Clerk e Mercado Pago.
 
+Repositório oficial no GitHub [Hubb7/AgendaJ-](https://github.com/Hubb7/AgendaJ-).
+
 ## Comece aqui
 
 1. Leia [Desenvolvimento local](docs/DESENVOLVIMENTO.md) para instalar e configurar o ambiente.
