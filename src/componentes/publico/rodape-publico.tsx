@@ -24,7 +24,7 @@ export function RodapePublico() {
               organização da rotina de barbearias e salões de beleza.
             </p>
             <Link
-              href="/contato#sobre"
+              href="/sobre"
               className="inline-block text-sm text-muted-foreground transition-colors hover:text-foreground hover:underline"
             >
               Sobre o agendaJá

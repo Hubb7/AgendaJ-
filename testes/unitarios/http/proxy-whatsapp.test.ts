@@ -12,3 +12,12 @@ describe("caminho direto do webhook WhatsApp", () => {
     expect(unstable_doesMiddlewareMatch({ config, nextConfig: {}, url })).toBe(true);
   });
 });
+
+describe("endpoints públicos para agentes", () => {
+  it.each(["/robots.txt", "/mcp", "/.well-known/mcp/server-card.json"])(
+    "serve %s sem depender do Clerk",
+    (url) => {
+      expect(unstable_doesMiddlewareMatch({ config, nextConfig: {}, url })).toBe(false);
+    },
+  );
+});

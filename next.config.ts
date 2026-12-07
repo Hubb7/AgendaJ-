@@ -28,6 +28,10 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        source: "/",
+        headers: [{ key: "Vary", value: "Accept" }],
+      },
+      {
         source: "/.well-known/security.txt",
         headers: [
           { key: "Content-Type", value: "text/plain; charset=utf-8" },

@@ -7,7 +7,8 @@
 - [Como funciona](https://agendaja.hubb7.com/#jornada): do cadastro dos serviços à confirmação do horário.
 - [Planos e preços](https://agendaja.hubb7.com/#precos): preço vigente, condições do teste e recursos da assinatura.
 - [Barbearias e salões](https://agendaja.hubb7.com/profissionais): diretório público de estabelecimentos.
-- [Sobre e contato](https://agendaja.hubb7.com/contato): informações sobre o produto e canais de suporte.
+- [Sobre o agendaJá](https://agendaja.hubb7.com/sobre): informações sobre a plataforma.
+- [Contato e suporte](https://agendaja.hubb7.com/contato): canais e horário de atendimento.
 
 ## Políticas
 

@@ -41,7 +41,8 @@ describe("sitemap só anuncia perfis publicáveis", () => {
   it("falha de banco preserva apenas rotas institucionais", async () => {
     d.varios.mockReturnValue(false); d.perfis.mockRejectedValue(new Error("banco indisponível"));
     const rotas = await sitemap();
-    expect(rotas).toHaveLength(6);
+    expect(rotas).toHaveLength(7);
+    expect(rotas.map(({ url }) => new URL(url).pathname)).toContain("/sobre");
     expect(rotas.every(({ url }) => !url.includes("/p/"))).toBe(true);
   });
 });

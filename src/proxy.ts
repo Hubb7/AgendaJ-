@@ -1,6 +1,8 @@
 import { clerkMiddleware } from "@clerk/nextjs/server";
+import type { NextFetchEvent, NextRequest } from "next/server";
+import { HOME_MARKDOWN, prefereMarkdown } from "@/compartilhado/home-markdown";
 
-export default clerkMiddleware({
+const proxyClerk = clerkMiddleware({
   contentSecurityPolicy: {
     strict: true,
     reportOnly: false,
@@ -42,11 +44,32 @@ export default clerkMiddleware({
   },
 });
 
+export default function proxy(request: NextRequest, event: NextFetchEvent) {
+  if (
+    request.nextUrl.pathname === "/" &&
+    (request.method === "GET" || request.method === "HEAD") &&
+    !request.headers.has("rsc") &&
+    prefereMarkdown(request.headers.get("accept") ?? "")
+  ) {
+    return new Response(request.method === "HEAD" ? null : HOME_MARKDOWN, {
+      headers: {
+        "Content-Type": "text/markdown; charset=utf-8",
+        "Content-Language": "pt-BR",
+        "Cache-Control": "no-store",
+        Vary: "Accept, RSC",
+      },
+    });
+  }
+
+  return proxyClerk(request, event);
+}
+
 export const config = {
   matcher: [
     // O webhook WhatsApp autentica o segredo da instância na própria rota.
     // Evita executar Clerk e gerar CSP para cada mensagem recebida.
-    "/((?!api/webhooks/whatsapp/?$|_next|[^?]*\\.(?:html?|css|js(?!on)|jpe?g|webp|png|gif|svg|ttf|woff2?|ico|csv|docx?|xlsx?|zip|webmanifest)).*)",
+    // Robots e as duas rotas MCP servem apenas informações públicas.
+    "/((?!api/webhooks/whatsapp/?$|robots\\.txt/?$|mcp/?$|\\.well-known/mcp/server-card\\.json/?$|_next|[^?]*\\.(?:html?|css|js(?!on)|jpe?g|webp|png|gif|svg|ttf|woff2?|ico|csv|docx?|xlsx?|zip|webmanifest)).*)",
     // Preserva as demais APIs e o auto-proxy do Clerk.
     "/api/((?!webhooks/whatsapp/?$).*)",
     "/trpc(.*)",
