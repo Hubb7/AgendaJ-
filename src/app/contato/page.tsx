@@ -21,9 +21,9 @@ import {
 
 export const metadata: Metadata = criarMetadadosPagina({
   caminho: "/contato",
-  titulo: "Contato e Suporte",
+  titulo: "Sobre, contato e suporte",
   descricao:
-    "Fale com a equipe do agendaJá. Informações de contato, suporte técnico e atendimento aos assinantes.",
+    "Conheça o agendaJá, plataforma de agendamento para barbearias e salões, e encontre o contato da equipe de suporte.",
 });
 
 export default async function PaginaContato() {
@@ -94,19 +94,28 @@ export default async function PaginaContato() {
             </Card>
           </div>
 
-          <div className="mt-10 rounded-xl border bg-muted/20 p-6 sm:p-8">
+          <section
+            id="sobre"
+            aria-labelledby="titulo-sobre"
+            className="mt-10 scroll-mt-24 rounded-xl border bg-muted/20 p-6 sm:p-8"
+          >
             <div className="flex items-start gap-4">
               <div className="hidden sm:flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
                 <ShieldCheckIcon className="size-5" aria-hidden="true" />
               </div>
               <div className="space-y-3">
-                <h2 className="font-display text-xl font-bold text-foreground">
-                  Sobre a Plataforma agendaJá
+                <h2 id="titulo-sobre" className="font-display text-xl font-bold text-foreground">
+                  Sobre o agendaJá
                 </h2>
                 <p className="text-sm leading-relaxed text-muted-foreground">
                   O <strong className="text-foreground">agendaJá</strong> é uma
                   plataforma de agendamento online para barbearias e salões
                   de beleza em todo o Brasil.
+                </p>
+                <p className="text-sm leading-relaxed text-muted-foreground">
+                  Barbearias e salões compartilham um link com serviços e
+                  horários disponíveis. O cliente envia o pedido pelo navegador,
+                  e o profissional confere e confirma a reserva.
                 </p>
                 <p className="text-sm leading-relaxed text-muted-foreground">
                   As assinaturas do agendaJá são intermediadas pela infraestrutura do{" "}
@@ -116,7 +125,7 @@ export default async function PaginaContato() {
                 </p>
               </div>
             </div>
-          </div>
+          </section>
 
           <div className="mt-10 flex flex-col items-center justify-center gap-4 text-center sm:flex-row">
             <Button asChild variant="outline" size="lg">

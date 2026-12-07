@@ -8,12 +8,15 @@ import { variosBancos } from "@/compartilhado/config-bancos";
 import { garantirIndicesIniciais } from "@/compartilhado/indices-bancos";
 import { listarCatalogo } from "@/compartilhado/registro-bancos";
 
+export const revalidate = 900;
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = URL_BASE_PUBLICA;
 
   const rotasEstaticas: MetadataRoute.Sitemap = [
     {
       url: `${baseUrl}/`,
+      lastModified: "2026-12-07",
       changeFrequency: "daily",
       priority: 1.0,
     },
@@ -24,6 +27,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${baseUrl}/contato`,
+      lastModified: "2026-12-07",
       changeFrequency: "monthly",
       priority: 0.5,
     },

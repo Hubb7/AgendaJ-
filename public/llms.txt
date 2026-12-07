@@ -1,0 +1,16 @@
+# agendaJá
+
+> Plataforma brasileira de agendamento online para barbearias e salões de beleza. O estabelecimento compartilha um link com serviços e horários. O cliente envia um pedido pelo navegador, e o profissional confere e confirma a reserva.
+
+## Produto
+
+- [Como funciona](https://agendaja.hubb7.com/#jornada): do cadastro dos serviços à confirmação do horário.
+- [Planos e preços](https://agendaja.hubb7.com/#precos): preço vigente, condições do teste e recursos da assinatura.
+- [Barbearias e salões](https://agendaja.hubb7.com/profissionais): diretório público de estabelecimentos.
+- [Sobre e contato](https://agendaja.hubb7.com/contato): informações sobre o produto e canais de suporte.
+
+## Políticas
+
+- [Termos de uso](https://agendaja.hubb7.com/termos)
+- [Política de privacidade](https://agendaja.hubb7.com/privacidade)
+- [Cancelamento e reembolso](https://agendaja.hubb7.com/reembolso)

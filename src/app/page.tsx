@@ -18,6 +18,7 @@ import {
   TITULO_HOME,
   URL_BASE_PUBLICA,
 } from "@/compartilhado/seo";
+import { EMAIL_SUPORTE } from "@/compartilhado/suporte";
 import { DemonstracaoJornada } from "@/componentes/landing/demonstracao-jornada";
 import { FaqHome } from "@/componentes/landing/faq-home";
 import { MolduraProduto } from "@/componentes/landing/moldura-produto";
@@ -42,12 +43,31 @@ const dadosEstruturados = {
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "Organization",
+      "@id": `${URL_BASE_PUBLICA}/#organization`,
+      name: NOME_SITE,
+      alternateName: "agendaJá Hubb7",
+      url: `${URL_BASE_PUBLICA}/`,
+      description: DESCRICAO_HOME,
+      logo: `${URL_BASE_PUBLICA}/icones/agendaja-pwa-v2-512.png`,
+      sameAs: ["https://www.instagram.com/agendajahubb7/"],
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "customer support",
+        email: EMAIL_SUPORTE,
+        url: `${URL_BASE_PUBLICA}/contato`,
+        availableLanguage: "pt-BR",
+        areaServed: "BR",
+      },
+    },
+    {
       "@type": "WebSite",
       "@id": `${URL_BASE_PUBLICA}/#website`,
       name: NOME_SITE,
       alternateName: ["agendaJá Hubb7", "AgendaJá", "agendaja.hubb7.com"],
       url: `${URL_BASE_PUBLICA}/`,
       inLanguage: "pt-BR",
+      publisher: { "@id": `${URL_BASE_PUBLICA}/#organization` },
     },
     {
       "@type": "WebApplication",
@@ -59,6 +79,7 @@ const dadosEstruturados = {
       operatingSystem: "All",
       inLanguage: "pt-BR",
       isPartOf: { "@id": `${URL_BASE_PUBLICA}/#website` },
+      publisher: { "@id": `${URL_BASE_PUBLICA}/#organization` },
     },
   ],
 };

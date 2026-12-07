@@ -23,6 +23,12 @@ export function RodapePublico() {
               Agendamentos online, Pix direto na conta do profissional e
               organização da rotina de barbearias e salões de beleza.
             </p>
+            <Link
+              href="/contato#sobre"
+              className="inline-block text-sm text-muted-foreground transition-colors hover:text-foreground hover:underline"
+            >
+              Sobre o agendaJá
+            </Link>
             <div className="space-y-1.5 text-xs text-muted-foreground">
               <div className="flex items-center gap-2">
                 <ShieldCheckIcon
