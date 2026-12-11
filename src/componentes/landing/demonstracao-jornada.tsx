@@ -56,7 +56,7 @@ export function DemonstracaoJornada({ etapas }: DemonstracaoJornadaProps) {
       onMouseLeave={() => setPausado(false)}
     >
       <div data-home-reveal className="min-w-0">
-        <h2 className="max-w-lg text-balance font-display text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
+        <h2 className="max-w-lg text-balance font-display text-3xl font-semibold leading-tight tracking-[-0.04em] text-primary sm:text-4xl xl:text-[2.65rem] xl:leading-[1.09]">
           Do primeiro interesse ao horário confirmado.
         </h2>
         <p className="mt-5 max-w-md leading-relaxed text-muted-foreground">
@@ -67,7 +67,7 @@ export function DemonstracaoJornada({ etapas }: DemonstracaoJornadaProps) {
         {/* Palco visual coreografado (celular e computador) */}
         <div
           data-home-palco
-          className="home-palco-jornada relative mt-7 overflow-hidden rounded-xl border border-border bg-card shadow-popover"
+          className="home-palco-jornada relative mt-7 overflow-hidden rounded-3xl border border-border bg-card shadow-popover"
         >
           {/* Barra superior da simulação */}
           <div className="flex items-center justify-between gap-2 border-b bg-muted/50 px-3.5 py-2.5 text-xs sm:px-4">

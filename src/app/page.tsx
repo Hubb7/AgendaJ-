@@ -8,6 +8,7 @@ import {
   UsersRoundIcon,
 } from "lucide-react";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 
 import { formatarDinheiro } from "@/compartilhado/formatacao";
@@ -155,74 +156,46 @@ export default async function PaginaInicial() {
       />
       <CabecalhoPublico {...estadoCabecalho} />
       <main id="conteudo-principal">
-        <section className="relative overflow-hidden border-b bg-card">
-          <div
-            aria-hidden="true"
-            className="home-hero-aurora pointer-events-none absolute inset-0"
-          />
-          <div className="relative mx-auto grid max-w-7xl lg:min-h-[34rem] lg:grid-cols-12">
-            <div className="home-introducao flex flex-col justify-center px-4 py-8 sm:px-6 sm:py-14 lg:col-span-6 lg:px-8 lg:py-16">
-              <h1 className="max-w-xl text-balance font-display text-[clamp(2.35rem,4.6vw,3.65rem)] font-semibold leading-[1.05] tracking-[-0.035em]">
-                Agenda online para barbearias e salões.
-                <span className="home-subtitulo-hero mt-2 block text-foreground/70 dark:text-primary">
-                  Você no controle de cada horário.
-                </span>
+        <section className="border-b bg-[#faf8f3] dark:bg-card">
+          <div className="mx-auto grid max-w-7xl items-center gap-9 px-5 py-10 sm:px-6 sm:py-14 lg:grid-cols-2 lg:gap-12 lg:px-8 lg:py-16">
+            <div className="home-introducao">
+              <h1 className="font-display text-[clamp(2.55rem,6vw,5rem)] leading-[1.01] font-semibold tracking-[-0.055em] text-primary">
+                Agenda online<br /> para barbearias{" "}
+                <em className="block font-serif font-normal tracking-[-0.045em] text-[#975326] dark:text-primary">
+                  e salões.
+                </em>
               </h1>
-              <p className="mt-4 max-w-lg text-pretty text-base leading-relaxed text-muted-foreground sm:mt-6 sm:text-lg">
-                Mostre seus serviços, duração e regras de Pix em um link pronto
-                para o Instagram e WhatsApp. O cliente escolhe o horário sem
-                baixar app; você confere e confirma.
+              <p className="mt-6 max-w-md text-pretty text-lg leading-relaxed text-muted-foreground sm:text-xl">
+                Compartilhe seu link no Instagram ou WhatsApp. O cliente escolhe o serviço e o horário. Você recebe o pedido e confirma pelo painel.
               </p>
-              <div className="mt-6 flex flex-col items-start gap-2.5 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
-                <Button
-                  asChild
-                  size="lg"
-                  className="home-cta-principal h-12 w-full px-6 text-base sm:w-auto"
-                >
+              <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4 max-sm:justify-center">
+                <Button asChild size="lg" className="home-cta-principal h-13 rounded-full px-7 text-base max-sm:w-full">
                   <Link href="/cadastro">
                     Criar meu perfil grátis
                     <ArrowRightIcon aria-hidden="true" />
                   </Link>
                 </Button>
-                <Link
-                  href="#jornada"
-                  className="home-link inline-flex min-h-11 items-center gap-2 whitespace-nowrap px-1 text-sm font-semibold underline-offset-4 hover:underline"
-                >
+                <Link href="#jornada" className="font-semibold text-primary underline decoration-primary/35 underline-offset-6 hover:decoration-primary">
                   Ver como funciona
-                  <ArrowRightIcon className="size-4" aria-hidden="true" />
                 </Link>
               </div>
-              <p className="mt-3 text-xs font-medium text-muted-foreground">
-                14 dias grátis · Sem cartão para começar · 0% de comissão por
-                atendimento
+              <p className="mt-5 flex items-center gap-2 text-sm text-muted-foreground max-sm:justify-center">
+                <CheckIcon aria-hidden="true" className="size-4" />
+                14 dias grátis, sem cartão e sem comissão
               </p>
             </div>
-            <div className="home-produto-inicial flex min-w-0 items-center justify-center px-4 pb-8 sm:px-6 sm:pb-10 lg:col-span-6 lg:py-8 lg:pr-8">
+            <div className="home-produto-inicial relative mx-auto w-full max-w-xl pb-9">
+              <Image
+                src="/imagens/cenas-oficios-v2.webp"
+                width={1254}
+                height={1254}
+                preload
+                unoptimized
+                alt="Barbeiro e cabeleireira atendendo clientes no salão"
+                className="aspect-square w-full rounded-[2rem] object-cover"
+              />
               <PreviaAgendamento />
             </div>
-          </div>
-          <div className="relative border-t bg-background">
-            <ul className="home-sequencia mx-auto flex max-w-7xl flex-col gap-y-3 px-4 py-5 text-sm sm:px-6 md:flex-row md:flex-wrap md:justify-center md:gap-x-8 lg:px-8">
-              {[
-                "Pix direto na sua conta, sem comissão por atendimento",
-                "Cliente agenda pelo link, sem baixar aplicativo",
-                "Você confere cada pedido antes de confirmar",
-              ].map((texto) => (
-                <li
-                  key={texto}
-                  data-home-reveal="linha"
-                  className="home-item-confianca flex items-start gap-2 leading-snug"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary"
-                  >
-                    <CheckIcon className="size-3" />
-                  </span>
-                  {texto}
-                </li>
-              ))}
-            </ul>
           </div>
         </section>
 
@@ -233,19 +206,16 @@ export default async function PaginaInicial() {
           <DemonstracaoJornada etapas={etapas} />
         </section>
 
-        <section className="border-y bg-secondary/60 text-foreground">
+        <section className="border-y bg-[#faf8f3] dark:bg-secondary/60">
           <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-12 lg:gap-12 lg:px-8">
             <div data-home-reveal className="lg:col-span-4">
-              <h2 className="text-balance font-display text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
-                Primeiro, o que precisa da sua decisão. Depois, quem você vai
-                atender.
+              <h2 className="text-balance font-display text-3xl font-semibold leading-tight tracking-[-0.04em] text-primary sm:text-4xl xl:text-[2.65rem] xl:leading-[1.09]">
+                Sua agenda do dia, em ordem.
               </h2>
               <p className="mt-5 max-w-md leading-relaxed text-muted-foreground">
-                Pedidos pendentes aparecem antes dos próximos atendimentos.
-                Hora, serviço e situação ficam juntos para você decidir com
-                segurança.
+                Confira os pedidos pendentes e veja quem você atende em seguida, com o horário e o serviço de cada cliente.
               </p>
-              <Button asChild variant="outline" size="lg" className="mt-6">
+              <Button asChild variant="outline" size="lg" className="mt-6 rounded-full">
                 <Link href="/cadastro">
                   Criar meu perfil grátis
                   <ArrowRightIcon aria-hidden="true" />
@@ -280,38 +250,29 @@ export default async function PaginaInicial() {
           </div>
         </section>
 
-        <section className="border-b bg-muted/25">
+        <section className="border-b bg-card">
           <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
             <div data-home-reveal className="max-w-2xl">
-              <h2 className="text-balance font-display text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
-                Feito para a rotina real de barbearias e salões.
+              <h2 className="text-balance font-display text-3xl font-semibold leading-tight tracking-[-0.04em] text-primary sm:text-4xl xl:text-[2.65rem] xl:leading-[1.09]">
+                Do primeiro pedido ao fechamento da semana.
               </h2>
               <p className="mt-4 max-w-xl leading-relaxed text-muted-foreground">
-                Menos idas e vindas no WhatsApp para responder horários livres e
-                mais clareza do pedido ao atendimento.
+                Organize os horários da equipe, confira os pagamentos e acompanhe os atendimentos.
               </p>
             </div>
 
-            <div className="home-sequencia mt-10 grid divide-y overflow-hidden rounded-xl border bg-card md:grid-cols-2 md:divide-y-0">
-              {diferenciais.map(({ titulo, descricao, Icone }, indice) => {
-                const bordasDesktop =
-                  indice === 0
-                    ? "md:border-r md:border-b"
-                    : indice === 1
-                      ? "md:border-b"
-                      : indice === 2
-                        ? "md:border-r"
-                        : "";
+            <div className="home-sequencia mt-10 grid gap-x-12 md:grid-cols-2">
+              {diferenciais.map(({ titulo, descricao, Icone }) => {
                 return (
                   <div
                     key={titulo}
                     data-home-reveal="linha"
-                    className={`p-6 sm:p-8 ${bordasDesktop}`}
+                    className="border-t py-8"
                   >
                     <div className="flex items-start gap-4">
                       <span
                         aria-hidden="true"
-                        className="flex size-10 shrink-0 items-center justify-center rounded-lg border bg-primary/10 text-primary"
+                        className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary"
                       >
                         <Icone className="size-5" />
                       </span>
@@ -336,10 +297,8 @@ export default async function PaginaInicial() {
           className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-start lg:gap-12 lg:px-8"
         >
           <div data-home-reveal>
-            <h2 className="text-balance font-display text-3xl font-semibold tracking-tight sm:text-4xl">
-              Seu trabalho tem valor.
-              <br />
-              Sua agenda tem preço fixo.
+            <h2 className="text-balance font-display text-3xl font-semibold tracking-[-0.04em] text-primary sm:text-4xl xl:text-[2.65rem] xl:leading-[1.09]">
+              Um preço fixo para toda a equipe.
             </h2>
             <p className="mt-5 max-w-lg text-lg leading-relaxed text-muted-foreground">
               Experimente todos os recursos por 14 dias, contados a partir do
@@ -369,7 +328,7 @@ export default async function PaginaInicial() {
               <article
                 aria-labelledby="plano-anual"
                 data-home-palco
-                className="home-plano home-plano-destaque relative flex min-w-0 flex-col overflow-hidden rounded-xl border border-primary/40 bg-primary/5 p-6 shadow-sm"
+                className="home-plano home-plano-destaque relative flex min-w-0 flex-col overflow-hidden rounded-3xl border border-primary/30 bg-primary/5 p-6 shadow-sm"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <h3
@@ -378,7 +337,7 @@ export default async function PaginaInicial() {
                   >
                     Plano anual
                   </h3>
-                  <p className="home-selo-economia rounded-md bg-primary px-3 py-1 text-xs font-semibold text-primary-foreground">
+                  <p className="home-selo-economia rounded-full bg-primary px-3 py-1 text-xs font-semibold text-primary-foreground">
                     Economize{" "}
                     {formatarDinheiro(PLANO_ANUAL.economiaAnualCentavos)}
                   </p>
@@ -407,7 +366,7 @@ export default async function PaginaInicial() {
                 <Button
                   asChild
                   size="lg"
-                  className="home-cta-principal mt-auto h-12 w-full"
+                  className="home-cta-principal mt-auto h-12 w-full rounded-full"
                 >
                   <Link href="/cadastro">
                     Criar meu perfil grátis
@@ -418,7 +377,7 @@ export default async function PaginaInicial() {
               <article
                 aria-labelledby="plano-mensal"
                 data-home-palco
-                className="home-plano relative flex min-w-0 flex-col overflow-hidden rounded-xl border bg-card p-6"
+                className="home-plano relative flex min-w-0 flex-col overflow-hidden rounded-3xl border bg-card p-6"
               >
                 <h3
                   id="plano-mensal"
@@ -443,7 +402,7 @@ export default async function PaginaInicial() {
                   asChild
                   variant="outline"
                   size="lg"
-                  className="mt-auto h-12 w-full"
+                  className="mt-auto h-12 w-full rounded-full"
                 >
                   <Link href="/cadastro">
                     Criar meu perfil grátis
@@ -489,16 +448,16 @@ export default async function PaginaInicial() {
 
         <FaqHome />
 
-        <section className="border-t bg-card">
+        <section className="bg-primary text-primary-foreground">
           <div
             data-home-reveal
             className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 py-12 sm:px-6 sm:py-16 lg:flex-row lg:items-center lg:px-8"
           >
             <div className="max-w-2xl">
               <h2 className="text-balance font-display text-2xl font-semibold tracking-tight sm:text-3xl">
-                Pronto para organizar sua agenda sem pagar comissão?
+                Crie seu link de agendamento.
               </h2>
-              <p className="mt-2.5 text-base text-muted-foreground">
+              <p className="mt-2.5 text-base text-primary-foreground/85">
                 Teste grátis por 14 dias sem cadastrar cartão. Comece em minutos
                 e cancele quando quiser.
               </p>
@@ -506,7 +465,7 @@ export default async function PaginaInicial() {
             <Button
               asChild
               size="lg"
-              className="home-cta-principal h-12 w-full shrink-0 px-6 text-base sm:w-auto"
+              className="h-12 w-full shrink-0 rounded-full bg-background px-6 text-base text-foreground hover:bg-background/90 sm:w-auto"
             >
               <Link href="/cadastro">
                 Criar meu perfil grátis

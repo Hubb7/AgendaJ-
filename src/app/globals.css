@@ -306,21 +306,6 @@
   transition: transform 90ms linear;
 }
 
-/* Atmosfera editorial sutil no hero */
-.home-hero-aurora {
-  background:
-    radial-gradient(
-      44rem 28rem at 18% 22%,
-      color-mix(in oklab, var(--primary) 7%, transparent),
-      transparent 70%
-    ),
-    radial-gradient(
-      36rem 24rem at 82% 78%,
-      color-mix(in oklab, var(--primary) 5%, transparent),
-      transparent 72%
-    );
-}
-
 /* Linha de progresso do cartão flutuante no hero */
 .home-barra-ciclo {
   position: absolute;
