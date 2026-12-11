@@ -27,10 +27,10 @@ export function ShellAutenticacao({
             <ArrowLeftIcon className="size-4" aria-hidden="true" />
             Voltar ao site
           </Link>
-          <h1 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">
+          <h1 className="font-display text-3xl font-semibold tracking-[-0.05em] sm:text-5xl">
             {cadastro
-              ? "Seu próximo atendimento começa aqui."
-              : "Sua rotina começa pelo próximo horário."}
+              ? <>Crie seu <em className="font-serif font-normal underline decoration-brand-gold underline-offset-4">perfil.</em></>
+              : <>Acesse sua <em className="font-serif font-normal underline decoration-brand-gold underline-offset-4">agenda.</em></>}
           </h1>
           <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
             {cadastro
@@ -38,7 +38,7 @@ export function ShellAutenticacao({
               : "Entre para conferir pedidos, organizar os horários e acompanhar o que precisa da sua confirmação."}
           </p>
           {cadastro ? (
-            <p className="mt-6 border-l-2 border-primary pl-4 text-sm leading-relaxed text-muted-foreground">
+            <p className="mt-6 border-l-4 border-brand-gold pl-4 text-sm leading-relaxed text-muted-foreground">
               Seu teste de 14 dias começa ao salvar o perfil profissional. Sem
               cartão para começar.
             </p>

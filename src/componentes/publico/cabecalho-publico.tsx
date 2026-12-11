@@ -38,8 +38,8 @@ export function CabecalhoPublico({
     : linksBase;
 
   return (
-    <header className="sticky top-0 z-30 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/85">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:px-6 lg:px-8 2xl:max-w-[1536px]">
+    <header className="sticky top-0 z-30 border-b bg-background [&_a]:font-semibold">
+      <div className="mx-auto flex h-16 min-[851px]:h-[4.8rem] max-w-7xl items-center justify-between gap-2 px-3 sm:px-6 lg:px-8">
         <div className="min-w-0 shrink-0">
           <Marca tamanho={24} className="sm:hidden" />
           <Marca tamanho={32} className="hidden sm:inline-flex" />

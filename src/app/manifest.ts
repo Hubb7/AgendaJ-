@@ -9,8 +9,8 @@ export default function manifest(): MetadataRoute.Manifest {
     start_url: "/painel",
     scope: "/",
     display: "standalone",
-    background_color: "#171511",
-    theme_color: "#171511",
+    background_color: "#1e1f1c",
+    theme_color: "#1e1f1c",
     lang: "pt-BR",
     icons: [
       { src: "/icones/agendaja-pwa-v2.svg", sizes: "any", type: "image/svg+xml", purpose: "any" },

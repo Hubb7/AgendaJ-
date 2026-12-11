@@ -138,6 +138,16 @@ for (const configuracao of [
       await expect(page.locator("html")).not.toHaveClass(/dark/);
     }
 
+    // Só a referência visual usa janeiro de 2027. A simulação real avança a cada mês.
+    const agenda = page.getByRole("region", { name: "Simulação de agendamento" });
+    await agenda.locator("strong").evaluate((mes) => {
+      mes.textContent = "janeiro";
+      if (mes.nextElementSibling) mes.nextElementSibling.textContent = "2027";
+    });
+    await agenda.getByRole("group", { name: "Escolha o dia" }).locator("b").evaluateAll((dias) => {
+      dias.forEach((dia, i) => { dia.textContent = String(11 + i); });
+    });
+
     await expect(page).toHaveScreenshot(
       `landing-${configuracao.largura}-${configuracao.nome}.png`,
       {

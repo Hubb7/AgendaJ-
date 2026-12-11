@@ -39,16 +39,16 @@ const atendimentosIniciais: readonly AtendimentoDemo[] = [
   {
     id: "atendimento-lucas",
     hora: "14:00",
-    dia: "seg., 5 de out.",
+    dia: "qua., 13 de jan.",
     cliente: "Lucas Ferreira",
     servico: "Corte degradê e barba",
   },
   {
     id: "atendimento-camila",
     hora: "15:30",
-    dia: "qui., 8 de out.",
+    dia: "qui., 14 de jan.",
     cliente: "Camila Rocha",
-    servico: "Corte e escova",
+    servico: "Escova e hidratação",
   },
 ];
 
@@ -66,14 +66,15 @@ export function PreviaPainelMobile() {
   const atendimentosVisiveis: readonly AtendimentoDemo[] =
     decisao === "confirmada"
       ? [
-          ...atendimentosIniciais,
+          atendimentosIniciais[0],
           {
             id: "atendimento-rafael",
             hora: "15:00",
-            dia: "ter., 6 de out.",
+            dia: "qua., 13 de jan.",
             cliente: "Rafael Nunes",
-            servico: "Corte e barba completa",
+            servico: "Corte e barba",
           },
+          ...atendimentosIniciais.slice(1),
         ]
       : atendimentosIniciais;
 
@@ -139,9 +140,9 @@ export function PreviaPainelMobile() {
             <CardContent className="border-t px-4 py-4">
               <div className="space-y-1">
                 <p className="font-semibold">Rafael Nunes</p>
-                <p className="text-sm font-medium">Terça, 6 de out. · 15:00</p>
+                <p className="text-sm font-medium">Quarta, 13 de jan. · 15:00</p>
                 <p className="text-sm text-muted-foreground">
-                  Corte e barba completa · {formatarDinheiro(6000)}
+                  Corte e barba · {formatarDinheiro(6000)}
                 </p>
               </div>
               <div className="mt-3.5 flex gap-2">
@@ -245,7 +246,7 @@ export function PreviaPainelMobile() {
             key={rotulo}
             className={
               ativo
-                ? "flex flex-col items-center gap-1 rounded-md bg-primary/10 px-1 py-1.5 text-[11px] font-semibold text-primary"
+                ? "flex flex-col items-center gap-1 rounded-md bg-selecao px-1 py-1.5 text-[11px] font-semibold text-texto-selecao"
                 : "flex flex-col items-center gap-1 px-1 py-1.5 text-[11px] font-medium text-muted-foreground"
             }
           >

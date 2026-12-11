@@ -40,7 +40,7 @@ export default async function PaginaReembolso() {
               <RotateCcwIcon className="size-5" aria-hidden="true" />
               <span>Transparência Financeira</span>
             </div>
-            <h1 className="mt-2 font-display text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
+            <h1 className="mt-2 font-display text-3xl font-semibold tracking-[-0.045em] sm:text-4xl lg:text-5xl">
               Política de Cancelamento e Reembolso
             </h1>
             <p className="mt-4 text-sm text-muted-foreground">

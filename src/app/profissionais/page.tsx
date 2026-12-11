@@ -87,7 +87,7 @@ export default async function PaginaProfissionais({
           className="mx-auto w-full max-w-7xl 2xl:max-w-[1536px] px-4 py-8 sm:px-6 lg:px-8 lg:py-14"
         >
           <div className="mb-6 max-w-2xl lg:mb-8">
-            <h1 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">
+            <h1 className="font-display text-3xl font-semibold tracking-[-0.045em] sm:text-4xl lg:text-5xl">
               Encontre barbearias e salões perto de você.
             </h1>
             <p className="mt-3 text-base leading-7 text-muted-foreground">

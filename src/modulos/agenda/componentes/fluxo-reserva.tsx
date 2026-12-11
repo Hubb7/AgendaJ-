@@ -541,7 +541,7 @@ export function FluxoReserva({
                           className={combinarClasses(
                             "h-11 text-base font-semibold",
                             horario?.inicio === item.inicio
-                              ? "bg-primary text-primary-foreground shadow-sm"
+                              ? "bg-selecao text-texto-selecao ring-1 ring-ring hover:bg-selecao"
                               : "hover:border-primary hover:text-primary",
                           )}
                         >

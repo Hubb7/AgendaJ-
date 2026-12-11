@@ -1,79 +1,99 @@
-import { CalendarDaysIcon, LockKeyholeIcon, ScissorsIcon } from "lucide-react";
+"use client";
 
-import { formatarDinheiro } from "@/compartilhado/formatacao";
-import { Avatar, AvatarFallback } from "@/componentes/ui/avatar";
+import { CheckIcon, ChevronLeftIcon, ChevronRightIcon, ScissorsIcon } from "lucide-react";
+import { useState } from "react";
+import s from "./home.module.css";
 
-const horarios = ["14:00", "15:00", "16:30"];
+const dias = ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"];
+const vagas = [
+  ["09:00", "11:30", "13:00"],
+  ["10:00", "13:30", "17:00"],
+  ["14:00", "15:00", "16:30"],
+  ["08:30", "12:30", "14:30"],
+  ["09:30", "14:30", "18:00"],
+  ["10:30", "11:30", "14:00"],
+  ["08:00", "10:00", "11:00"],
+];
 
-export function PreviaAgendamento() {
+type PreviaProps = { ano?: number; mes?: number };
+
+export function PreviaAgendamento({ ano = 2026, mes = 10 }: PreviaProps) {
+  // Três semanas completas, sempre começando na segunda-feira.
+  const primeiroDia = new Date(Date.UTC(ano, mes - 1, 1));
+  const primeiraSegunda = 1 + (8 - primeiroDia.getUTCDay()) % 7;
+  const nomeMes = primeiroDia.toLocaleDateString("pt-BR", {
+    month: "long",
+    timeZone: "UTC",
+  });
+  const [dia, definirDia] = useState(primeiraSegunda + 9);
+  const [opcao, definirOpcao] = useState(1);
+  const [pedido, definirPedido] = useState(false);
+  const semana = Math.floor((dia - primeiraSegunda) / 7);
+  const horarios = vagas[(dia - primeiraSegunda) % 7];
+
+  function escolherDia(novo: number) {
+    definirDia(novo);
+    definirOpcao(1);
+  }
+
   return (
-    <section
-      aria-label="Prévia de agendamento com horários fictícios"
-      className="w-full max-w-xl min-w-0 overflow-hidden rounded-xl border bg-background shadow-lg shadow-foreground/5"
-    >
-      <div className="flex items-center gap-2.5 border-b bg-muted/55 px-4 py-3.5 text-sm text-muted-foreground sm:px-6">
-        <LockKeyholeIcon aria-hidden="true" className="size-4 shrink-0" />
-        <span className="truncate">agendaja.hubb7.com/p/studio-marina</span>
+    <section className={s.agenda} aria-label="Simulação de agendamento">
+      <div className={s.aneis} aria-hidden="true">
+        {Array.from({ length: 8 }, (_, i) => <i key={i} />)}
       </div>
-
-      <div className="p-4 sm:p-6 xl:p-8">
-        <div className="flex items-center gap-3 sm:gap-4">
-          <Avatar className="size-12 sm:size-14">
-            <AvatarFallback className="bg-primary/10 font-display text-base font-semibold text-primary sm:text-lg">
-              SM
-            </AvatarFallback>
-          </Avatar>
+      <div className={s.mes}>
+        <strong>{nomeMes}</strong>
+        <span>{ano}</span>
+        {!pedido && (
           <div>
-            <h2 className="font-display text-xl leading-tight font-semibold sm:text-2xl">
-              Studio Marina Costa
-            </h2>
-            <p className="mt-0.5 text-sm text-muted-foreground sm:text-base">
-              Agendamento online
-            </p>
+            <button type="button" aria-label="Semana anterior" disabled={semana === 0}
+              onClick={() => escolherDia(dia - 7)}><ChevronLeftIcon /></button>
+            <button type="button" aria-label="Próxima semana" disabled={semana === 2}
+              onClick={() => escolherDia(dia + 7)}><ChevronRightIcon /></button>
           </div>
-        </div>
-
-        <div className="mt-5 flex items-center justify-between gap-2 rounded-lg border bg-card p-3 sm:mt-6 sm:p-4">
-          <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
-            <ScissorsIcon aria-hidden="true" className="size-5 shrink-0 text-primary" />
-            <div>
-              <p className="text-base font-semibold sm:text-lg">Corte e barba</p>
-              <p className="text-sm text-muted-foreground">50 min</p>
+        )}
+      </div>
+      <div className={s.papel}>
+        {pedido ? (
+          <div className={s.pedido} role="status">
+            <CheckIcon aria-hidden="true" />
+            <strong>Pedido simulado</strong>
+            <p>Corte e barba em {dia} de {nomeMes} às {horarios[opcao]}.</p>
+            <p>Na sua agenda, o pedido ficaria aguardando sua confirmação.</p>
+          </div>
+        ) : (
+          <>
+            <div className={s.dias} role="group" aria-label="Escolha o dia">
+              {dias.map((nome, i) => {
+                const data = primeiraSegunda + semana * 7 + i;
+                return (
+                  <button key={nome} type="button" aria-pressed={data === dia}
+                    onClick={() => escolherDia(data)}>
+                    {nome}{" "}<b>{data}</b><span className="sr-only"> de {nomeMes}</span>
+                  </button>
+                );
+              })}
             </div>
-          </div>
-          <p className="shrink-0 text-base font-semibold sm:text-lg">
-            {formatarDinheiro(6000)}
-          </p>
-        </div>
-
-        <fieldset className="mt-6 min-w-0">
-          <legend className="text-base font-semibold sm:text-lg">
-            Horários disponíveis
-          </legend>
-          <p className="mt-1 flex items-center gap-2 text-sm text-muted-foreground">
-            <CalendarDaysIcon aria-hidden="true" className="size-4" />
-            Terça-feira
-          </p>
-          <div className="mt-3 grid grid-cols-3 gap-2 sm:gap-3">
-            {horarios.map((horario) => (
-              <label key={horario} className="cursor-pointer">
-                <input
-                  className="peer sr-only"
-                  type="radio"
-                  name="horario-previa"
-                  value={horario}
-                  defaultChecked={horario === "15:00"}
-                />
-                <span className="flex h-12 items-center justify-center rounded-md border bg-card text-base font-semibold tabular-nums hover:border-primary peer-checked:border-primary peer-checked:bg-primary peer-checked:text-primary-foreground peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-offset-2 sm:h-14 sm:text-lg">
-                  {horario}
-                </span>
-              </label>
-            ))}
-          </div>
-          <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-            O horário depende da confirmação do profissional.
-          </p>
-        </fieldset>
+            <div className={s.servico}>
+              <ScissorsIcon aria-hidden="true" /> Corte e barba <span>50 min</span>
+            </div>
+            <fieldset>
+              <legend>Horários disponíveis</legend>
+              <div className={s.opcoes}>
+                {horarios.map((hora, i) => (
+                  <label key={hora}>
+                    <input type="radio" className="sr-only" name="horario-previa"
+                      value={hora} checked={opcao === i} onChange={() => definirOpcao(i)} />
+                    <span>{hora}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          </>
+        )}
+        <button type="button" className={s.simular} onClick={() => definirPedido(!pedido)}>
+          {pedido ? "Simular outro horário" : "Simular agendamento"}
+        </button>
       </div>
     </section>
   );

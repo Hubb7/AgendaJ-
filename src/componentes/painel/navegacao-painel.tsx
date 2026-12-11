@@ -20,7 +20,7 @@ export function NavegacaoPainel() {
 
   return (
     <>
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-60 border-r bg-card px-4 py-5 lg:flex lg:flex-col">
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-60 overflow-y-auto border-r bg-card px-4 py-5 lg:flex lg:flex-col">
         <Marca />
         <nav className="mt-8 grid gap-1" aria-label="Painel">
           <LinksNavegacaoPainel caminho={caminho} />
@@ -32,7 +32,7 @@ export function NavegacaoPainel() {
             className={combinarClasses(
               "flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:ring-ring",
               instalarAtiva
-                ? "bg-primary text-primary-foreground"
+                ? "bg-selecao text-texto-selecao font-semibold"
                 : "text-muted-foreground hover:bg-accent hover:text-foreground",
             )}
           >
@@ -45,7 +45,7 @@ export function NavegacaoPainel() {
             className={combinarClasses(
               "flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:ring-ring",
               integracoesAtiva
-                ? "bg-primary text-primary-foreground"
+                ? "bg-selecao text-texto-selecao font-semibold"
                 : "text-muted-foreground hover:bg-accent hover:text-foreground",
             )}
           >

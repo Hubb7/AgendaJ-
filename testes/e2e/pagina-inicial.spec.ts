@@ -63,7 +63,7 @@ test("apresenta proposta clara, hierarquia tipográfica, jornada estável e pre�
 
   // Prévia do painel e modal de ampliação
   const printPainel = page
-    .locator('img[src="/prints/dashboard-claro-v3.webp"], img[src*="dashboard-claro-v3.webp"]')
+    .locator('img[src="/prints/dashboard-claro-v4.webp"], img[src*="dashboard-claro-v4.webp"]')
     .first();
   await printPainel.scrollIntoViewIfNeeded();
   await page.getByRole("button", { name: "Ampliar prévia" }).click();
@@ -145,4 +145,23 @@ test("mantém os filtros do diretório na URL", async ({ page }) => {
       };
     })
     .toEqual({ busca: "Joana", cidade: "Maceió", categoria: "BARBEARIA" });
+});
+
+test("simula um pedido em tela estreita sem sair da home", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 850 });
+  await page.goto("/");
+  const agenda = page.getByRole("region", { name: "Simulação de agendamento" });
+  await expect(agenda).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+
+  await agenda.getByRole("button", { name: "Próxima semana" }).click();
+  await expect(agenda.getByRole("button", { name: "Próxima semana" })).toBeDisabled();
+  await agenda.getByRole("button", { name: /^Qui / }).click();
+  await agenda.getByRole("radio", { name: "08:30" }).press("Space");
+  await agenda.getByRole("button", { name: "Simular agendamento" }).press("Enter");
+  await expect(agenda.getByRole("status")).toContainText("08:30");
+  await agenda.getByRole("button", { name: "Simular outro horário" }).press("Enter");
+  await expect(agenda.getByRole("radio", { name: "08:30" })).toBeChecked();
+  await expect(page).toHaveURL("/");
 });

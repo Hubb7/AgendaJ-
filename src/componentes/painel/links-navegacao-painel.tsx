@@ -43,7 +43,7 @@ export function LinksNavegacaoPainel({
             ? "min-w-14 flex-1 flex-col gap-1 px-1 py-2 text-[11px]"
             : "px-3 py-2.5",
           ativo
-            ? "bg-primary text-primary-foreground"
+            ? "bg-selecao text-texto-selecao font-semibold"
             : "text-muted-foreground hover:bg-accent hover:text-foreground",
         )}
       >

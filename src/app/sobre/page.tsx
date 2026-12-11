@@ -19,7 +19,7 @@ export default async function PaginaSobre() {
     <div className="flex min-h-dvh flex-col bg-background text-foreground">
       <CabecalhoPublico {...estadoCabecalho} />
       <main id="conteudo-principal" className="mx-auto w-full max-w-4xl flex-1 space-y-6 px-4 py-12 sm:px-6 sm:py-16">
-        <h1 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
+        <h1 className="font-display text-3xl font-semibold tracking-[-0.045em] sm:text-4xl lg:text-5xl">
           Sobre o agendaJá
         </h1>
         <div className="max-w-2xl space-y-4 leading-relaxed text-muted-foreground">

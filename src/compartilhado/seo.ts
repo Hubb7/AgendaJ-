@@ -11,7 +11,7 @@ export const DESCRICAO_HOME =
   "No agendaJá Hubb7, divulgue serviços, receba pedidos de horário e confirme reservas. Agendamento online para barbearias e salões de beleza.";
 
 export const IMAGEM_COMPARTILHAMENTO = {
-  url: "/prints/dashboard-escuro-v3.webp",
+  url: "/prints/dashboard-escuro-v4.webp",
   width: 2400,
   height: 1500,
   alt: "Painel do agendaJá",

@@ -219,11 +219,11 @@ export function TutorialInstalacao() {
                 </div>
               </div>
 
-              <div className="rounded-xl border border-sky-500/30 bg-sky-500/10 p-4 text-sm text-sky-950 dark:text-sky-200">
+              <div className="rounded-xl border border-brand-gold bg-attention-muted p-4 text-sm text-foreground">
                 <p className="font-semibold flex items-center gap-1.5">
                   💡 Dica para quem usa Chrome no iPhone:
                 </p>
-                <p className="mt-1 text-xs sm:text-sm text-sky-900/90 dark:text-sky-300/90 leading-relaxed">
+                <p className="mt-1 text-xs sm:text-sm text-muted-foreground leading-relaxed">
                   No Chrome para iOS, você também pode tocar no botão de compartilhar ao lado da barra de endereço e escolher &quot;Adicionar à tela de início&quot;. Porém, pelo <strong>Safari</strong> o aplicativo roda com melhor desempenho e suporte a tela cheia nativa.
                 </p>
               </div>

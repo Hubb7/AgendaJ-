@@ -4,7 +4,7 @@ export function CabecalhoPagina({ titulo, descricao, acao, nivelTitulo: Titulo =
   return (
     <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        <Titulo className="font-display text-2xl font-bold tracking-tight sm:text-3xl">{titulo}</Titulo>
+        <Titulo className="font-display text-2xl font-semibold tracking-[-0.045em] sm:text-4xl">{titulo}</Titulo>
         <p className="mt-1 max-w-2xl text-sm text-muted-foreground sm:text-base">{descricao}</p>
       </div>
       {acao}

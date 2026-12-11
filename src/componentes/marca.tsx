@@ -31,7 +31,7 @@ export function Marca({ compacta = false, className, tamanho = 32 }: MarcaProps)
         height={tamanho}
         unoptimized
         loading="eager"
-        className="shrink-0 dark:hidden"
+        className="shrink-0 brightness-0 opacity-[.86] dark:hidden"
       />
       <Image
         src={`/${imagem}-dark-v3.svg`}
@@ -41,7 +41,7 @@ export function Marca({ compacta = false, className, tamanho = 32 }: MarcaProps)
         height={tamanho}
         unoptimized
         loading="eager"
-        className="hidden shrink-0 dark:block"
+        className="hidden shrink-0 grayscale brightness-[1.35] dark:block"
       />
     </Link>
   );

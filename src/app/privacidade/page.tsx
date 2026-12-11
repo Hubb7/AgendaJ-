@@ -23,7 +23,7 @@ export default async function PaginaPrivacidade() {
       <main id="conteudo-principal" className="flex-1 py-12 sm:py-16 lg:py-20">
         <article className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <header className="border-b pb-8">
-            <h1 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
+            <h1 className="font-display text-3xl font-semibold tracking-[-0.045em] sm:text-4xl lg:text-5xl">
               Política de Privacidade
             </h1>
             <p className="mt-4 text-sm text-muted-foreground">

@@ -285,7 +285,7 @@ export default async function PaginaInicialPainel() {
             <CardTitle className="font-display text-lg">Desempenho mensal</CardTitle>
             <CardDescription>Reservas de {new Intl.DateTimeFormat("pt-BR", { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${desempenho.dados.mes}-15T12:00:00Z`))}. Valores de serviços; recebimentos devem ser conferidos por você.</CardDescription>
           </CardHeader>
-          <CardContent className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <CardContent className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5">
             {[
               { titulo: "Serviços concluídos", valor: formatarDinheiro(desempenho.dados.valorConcluidoCentavos) },
               { titulo: "A receber em reservas confirmadas", valor: formatarDinheiro(desempenho.dados.aReceberCentavos) },
