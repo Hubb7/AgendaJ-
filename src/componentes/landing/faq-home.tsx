@@ -35,10 +35,10 @@ const perguntasFrequentes = [
 
 export function FaqHome() {
   return (
-    <section id="duvidas" className="border-t bg-[#faf8f3] dark:bg-card">
+    <section id="duvidas" className="border-t bg-muted/20">
       <div className="mx-auto grid max-w-7xl gap-8 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-12 lg:px-8">
         <div data-home-reveal>
-          <h2 className="text-balance font-display text-3xl font-semibold tracking-[-0.04em] text-primary sm:text-4xl xl:text-[2.65rem] xl:leading-[1.09]">
+          <h2 className="text-balance font-display text-3xl font-semibold tracking-tight sm:text-4xl">
             Dúvidas frequentes
           </h2>
           <p className="mt-4 max-w-md text-base leading-relaxed text-muted-foreground">
@@ -49,15 +49,15 @@ export function FaqHome() {
 
         <div
           data-home-reveal
-          className="divide-y border-y"
+          className="divide-y rounded-xl border bg-card px-5 sm:px-6"
         >
           {perguntasFrequentes.map((item) => (
-            <details key={item.pergunta} className="group py-2">
+            <details key={item.pergunta} className="group py-1">
               <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-3.5 text-left font-display text-base font-semibold tracking-tight text-foreground [&::-webkit-details-marker]:hidden">
                 <span>{item.pergunta}</span>
                 <ChevronDownIcon
                   aria-hidden="true"
-                  className="size-7 shrink-0 rounded-full bg-primary/10 p-1.5 text-primary transition-transform duration-200 group-open:rotate-180"
+                  className="size-4 shrink-0 text-muted-foreground transition-transform duration-200 group-open:rotate-180"
                 />
               </summary>
               <p className="pb-4 pr-6 text-sm leading-relaxed text-muted-foreground">
